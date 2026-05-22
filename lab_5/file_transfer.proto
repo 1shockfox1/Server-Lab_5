@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+
+package filetransfer;
+
+service FileTransferService {
+    rpc Upload(stream Chunk) returns (stream Progress);
+}
+
+message Chunk {
+    bytes data = 1;
+    string file_name = 2;
+    int64 total_size = 3;
+    bool is_last = 4;
+    string hash = 5;
+}
+
+message Progress {
+    int64 received = 1;
+    double percent = 2;
+    bool done = 3;
+    bool hash_ok = 4;
+}
